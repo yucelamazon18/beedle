@@ -54,9 +54,11 @@ h2{font-size:clamp(1.8rem,4.5vw,2.6rem);text-align:center;margin:0 0 8px}
 .card .ic svg{width:28px;height:28px}
 .card h3{font-size:1.3rem;margin:0 0 4px}
 .card p{margin:0;color:#5a4428}
-.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px;margin:0 -20px;scrollbar-width:thin}
-.shots img{flex:none;width:min(240px,62vw);aspect-ratio:9/16;border-radius:20px;scroll-snap-align:center;box-shadow:0 10px 24px rgba(90,50,0,.22);background:var(--honey2)}
-.hint{text-align:center;color:var(--soft);font-size:.9rem;margin-top:4px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;box-shadow:0 10px 24px rgba(90,50,0,.22);background:var(--honey2);transition:transform .2s}
+.shots img:hover{transform:translateY(-4px)}
+.hint{display:none;text-align:center;color:var(--soft);font-size:.9rem;margin-top:4px}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
 .fair{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .fair ul{list-style:none;padding:0;margin:0 auto;max-width:640px;display:grid;gap:12px}
 .fair li{display:flex;gap:12px;align-items:flex-start;font-size:1.05rem}
@@ -75,6 +77,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
  .lead{margin-left:auto;margin-right:auto}
  .phone{height:min(460px,62vh);transform:none}
  section{padding:52px 20px}
+ .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin:0 -20px;scrollbar-width:none}
+ .shots::-webkit-scrollbar{display:none}
+ .shots img{flex:none;width:68vw;max-width:280px;scroll-snap-align:center}
+ .shots img:hover{transform:none}
+ .hint{display:block}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -84,7 +91,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
 <header class="top">
  <div class="bar">
   <a class="brand" href="#"><img src="img/icon-256.webp" alt="" width="36" height="36">Beedle</a>
-  <nav aria-label="Sections"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#fair">Fair play</a></nav>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#fair">Fair play</a></nav>
  </div>
 </header>
 
@@ -102,7 +109,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
    </a>
    <p class="note">Free to play on Android · Currently in testing</p>
   </div>
-  <img class="phone" src="img/shot-1-garden.webp" alt="Beedle gameplay: bees flying between sunflowers and the hive" width="540" height="960">
+  <img class="phone" src="img/shot-1-garden.webp" alt="Beedle gameplay: bees flying between sunflowers and the hive" width="720" height="1280">
  </div>
 </div>
 
@@ -121,21 +128,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:18px}
  </div>
 </section>
 
-<section id="screens" style="padding-top:0">
+<section id="gallery" style="padding-top:0">
  <div class="wrap">
-  <h2>Take a peek</h2>
-  <p class="kicker">Real screens from the game.</p>
-  <div class="shots" tabindex="0" aria-label="Screenshots, scroll sideways">
-   <img src="img/shot-1-garden.webp" alt="Build a buzzing bee garden" width="540" height="960" loading="lazy">
-   <img src="img/shot-2-offline.webp" alt="Earn honey even while you're away" width="540" height="960" loading="lazy">
-   <img src="img/shot-3-gardens.webp" alt="Bloom through 10 beautiful gardens" width="540" height="960" loading="lazy">
-   <img src="img/shot-4-hive.webp" alt="Grow your hive into a honey palace" width="540" height="960" loading="lazy">
-   <img src="img/shot-5-hornet.webp" alt="Defend against sneaky hornets" width="540" height="960" loading="lazy">
-   <img src="img/shot-6-bees.webp" alt="Collect rare bees for your colony" width="540" height="960" loading="lazy">
-   <img src="img/shot-7-seasons.webp" alt="Seasons, rain and starry nights" width="540" height="960" loading="lazy">
-   <img src="img/shot-8-daily.webp" alt="Daily rewards and quests" width="540" height="960" loading="lazy">
+  <h2>Inside the garden</h2>
+  <p class="kicker">A little tour of the honey world, straight from the game.</p>
+  <div class="shots" tabindex="0" aria-label="Gallery of game screens">
+   <img src="img/shot-1-garden.webp" alt="Build a buzzing bee garden" width="720" height="1280" loading="lazy">
+   <img src="img/shot-2-offline.webp" alt="Earn honey even while you're away" width="720" height="1280" loading="lazy">
+   <img src="img/shot-3-gardens.webp" alt="Bloom through 10 beautiful gardens" width="720" height="1280" loading="lazy">
+   <img src="img/shot-4-hive.webp" alt="Grow your hive into a honey palace" width="720" height="1280" loading="lazy">
+   <img src="img/shot-5-hornet.webp" alt="Defend against sneaky hornets" width="720" height="1280" loading="lazy">
+   <img src="img/shot-6-bees.webp" alt="Collect rare bees for your colony" width="720" height="1280" loading="lazy">
+   <img src="img/shot-7-seasons.webp" alt="Seasons, rain and starry nights" width="720" height="1280" loading="lazy">
+   <img src="img/shot-8-daily.webp" alt="Daily rewards and quests" width="720" height="1280" loading="lazy">
   </div>
-  <p class="hint">Swipe or scroll sideways →</p>
+  <p class="hint">Swipe to see more →</p>
  </div>
 </section>
 
